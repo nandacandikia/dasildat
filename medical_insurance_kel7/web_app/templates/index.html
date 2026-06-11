@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsurShield - Estimasi Biaya Asuransi Medis</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header dengan Gradient -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-badge">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 class="brand-name">InsurShield</h1>
+                        <p class="brand-tagline">Prediksi Biaya Asuransi Kesehatan</p>
+                    </div>
+                </div>
+                <div class="header-subtitle">
+                    <p><i class="fa-solid fa-graduation-cap"></i> Tugas Besar Dasar Ilmu Data - Kelompok 7</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="simplified-container">
+
+        <!-- Predictor Form Card -->
+        <main class="card main-card">
+            <div class="card-header">
+                <div class="card-header-content">
+                    <h2><i class="fa-solid fa-clipboard-list"></i> Data Kesehatan Anda</h2>
+                    <p>Masukkan informasi pribadi untuk mendapatkan estimasi biaya asuransi kesehatan</p>
+                </div>
+            </div>
+
+            <form id="prediction-form" class="prediction-form">
+                <div class="form-sections">
+                    <!-- Bagian 1: Informasi Dasar -->
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fa-solid fa-user"></i> Informasi Dasar</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="age"><i class="fa-solid fa-calendar"></i> Umur</label>
+                                <input type="number" id="age" name="age" min="18" max="65" value="30" required>
+                                <span class="form-hint">18-65 tahun</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender"><i class="fa-solid fa-venus-mars"></i> Jenis Kelamin</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="Male">Laki-Laki</option>
+                                    <option value="Female">Perempuan</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bmi"><i class="fa-solid fa-weight"></i> BMI</label>
+                                <input type="number" id="bmi" name="bmi" min="16" max="45" step="0.1" value="25.5" required>
+                                <span class="form-hint">Indeks Massa Tubuh</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="region"><i class="fa-solid fa-map"></i> Wilayah</label>
+                                <select id="region" name="region" required>
+                                    <option value="Central">Central</option>
+                                    <option value="Northeast">Northeast</option>
+                                    <option value="Northwest">Northwest</option>
+                                    <option value="Southeast">Southeast</option>
+                                    <option value="Southwest">Southwest</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 2: Informasi Keluarga & Gaya Hidup -->
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fa-solid fa-heart"></i> Keluarga & Gaya Hidup</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="children"><i class="fa-solid fa-child"></i> Tanggungan Anak</label>
+                                <select id="children" name="children" required>
+                                    <option value="0">0 (Tidak ada)</option>
+                                    <option value="1">1 Anak</option>
+                                    <option value="2">2 Anak</option>
+                                    <option value="3">3 Anak</option>
+                                    <option value="4">4 Anak</option>
+                                    <option value="5">5 Anak</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="smoker"><i class="fa-solid fa-smoking"></i> Status Merokok</label>
+                                <select id="smoker" name="smoker" required>
+                                    <option value="No">Tidak Merokok</option>
+                                    <option value="Yes">Perokok</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="alcohol_consumption_per_week"><i class="fa-solid fa-wine-glass"></i> Alkohol/Minggu</label>
+                                <input type="number" id="alcohol_consumption_per_week" name="alcohol_consumption_per_week" min="0" max="20" value="2" required>
+                                <span class="form-hint">Dalam gelas</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exercise_level"><i class="fa-solid fa-dumbbell"></i> Aktivitas Fisik</label>
+                                <select id="exercise_level" name="exercise_level" required>
+                                    <option value="Low">Rendah (Low)</option>
+                                    <option value="Moderate" selected>Sedang (Moderate)</option>
+                                    <option value="High">Tinggi (High)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 3: Kesehatan & Pekerjaan -->
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fa-solid fa-hospital"></i> Kesehatan & Pekerjaan</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="chronic_diseases"><i class="fa-solid fa-virus"></i> Penyakit Kronis</label>
+                                <select id="chronic_diseases" name="chronic_diseases" required>
+                                    <option value="0">0 (Tidak ada)</option>
+                                    <option value="1">1 Penyakit</option>
+                                    <option value="2">2 Penyakit</option>
+                                    <option value="3">3 Penyakit</option>
+                                    <option value="4">4 Penyakit</option>
+                                    <option value="5">5 Penyakit</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor_visits_per_year"><i class="fa-solid fa-user-doctor"></i> Kunjungan Dokter/Tahun</label>
+                                <input type="number" id="doctor_visits_per_year" name="doctor_visits_per_year" min="0" max="20" value="4" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hospitalizations_last_year"><i class="fa-solid fa-bed-pulse"></i> Rawat Inap Tahun Lalu</label>
+                                <select id="hospitalizations_last_year" name="hospitalizations_last_year" required>
+                                    <option value="0">0 Kali</option>
+                                    <option value="1">1 Kali</option>
+                                    <option value="2">2 Kali</option>
+                                    <option value="3">3 Kali</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="occupation"><i class="fa-solid fa-briefcase"></i> Pekerjaan</label>
+                                <select id="occupation" name="occupation" required>
+                                    <option value="Driver">Sopir (Driver)</option>
+                                    <option value="Doctor">Dokter (Doctor)</option>
+                                    <option value="Teacher">Guru (Teacher)</option>
+                                    <option value="Engineer">Insinyur (Engineer)</option>
+                                    <option value="Nurse">Perawat (Nurse)</option>
+                                    <option value="Lawyer">Pengacara (Lawyer)</option>
+                                    <option value="Office Worker">Pegawai Kantor (Office Worker)</option>
+                                    <option value="Construction Worker">Pekerja Konstruksi (Construction Worker)</option>
+                                    <option value="Technician">Teknisi (Technician)</option>
+                                    <option value="Manager">Manajer (Manager)</option>
+                                    <option value="Retail Worker">Pekerja Ritel (Retail Worker)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 4: Finansial & Asuransi -->
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fa-solid fa-wallet"></i> Finansial & Asuransi</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="annual_income_usd"><i class="fa-solid fa-money-bill-wave"></i> Pendapatan Tahunan</label>
+                                <input type="number" id="annual_income_usd" name="annual_income_usd" min="18000" max="180000" value="50000" required>
+                                <span class="form-hint">Dalam USD</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="insurance_plan"><i class="fa-solid fa-shield"></i> Rencana Asuransi</label>
+                                <select id="insurance_plan" name="insurance_plan" required>
+                                    <option value="Basic">Basic</option>
+                                    <option value="Standard" selected>Standard</option>
+                                    <option value="Premium">Premium</option>
+                                    <option value="Gold">Gold</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Choice Section -->
+                <div class="form-section algorithm-section">
+                    <h3 class="section-title"><i class="fa-solid fa-brain"></i> Pilih Algoritma</h3>
+                    <div class="model-selector">
+                        <div class="form-group model-group">
+                            <label for="model-choice"><i class="fa-solid fa-microchip"></i> Metode Prediksi</label>
+                            <select id="model-choice" name="model" required>
+                                <option value="nn" selected>Neural Network (MLP) - Keisya</option>
+                                <option value="svr" id="opt-svr">Support Vector Regression (SVR) - Rizky</option>
+                                <option value="dt" id="opt-dt">Decision Tree - Nanda</option>
+                            </select>
+                            <span class="form-hint">Pilih model machine learning yang ingin digunakan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-predict">
+                    <i class="fa-solid fa-calculator"></i> Hitung Estimasi Biaya
+                </button>
+            </form>
+        </main>
+
+        <!-- Output Result Card -->
+        <section class="card result-card" id="result-box" style="display: none;">
+            <div class="result-header">
+                <i class="fa-solid fa-circle-check"></i>
+                <span class="result-title">Hasil Prediksi Berhasil</span>
+            </div>
+            <div class="result-content">
+                <p class="result-label">Estimasi Biaya Asuransi Medis Tahunan</p>
+                <div class="result-price">
+                    <span class="currency">$</span>
+                    <span id="price-value" class="price">0.00</span>
+                </div>
+                <p class="result-desc">Berbasis algoritma machine learning terpilih</p>
+            </div>
+            <div class="result-meta">
+                <span class="badge badge-primary" id="model-badge-used">Model: Neural Network</span>
+                <span class="badge badge-secondary" id="predict-time"><i class="fa-regular fa-clock"></i> 0 ms</span>
+            </div>
+        </section>
+
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="toast">
+        <i class="fa-solid fa-circle-exclamation toast-icon"></i>
+        <div class="toast-body">
+            <h5 id="toast-title">Error</h5>
+            <p id="toast-message">Something went wrong.</p>
+        </div>
+        <button class="toast-close" id="btn-close-toast"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+/* ================================
+   Reset & Base Styles
+   ================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #eaf2ff;
+    --bg-card: #ffffff;
+    --bg-section: #f4f7ff;
+    --border-color: #dbe6f5;
+    --border-light: #edf3ff;
+    --border-focus: #0a4b99;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --text-primary: #0f1f3f;
+    --text-secondary: #4b587a;
+    --text-muted: #7a8aab;
+    
+    --accent-color: #0f4c8a;
+    --accent-light: #e4efff;
+    --accent-green: #0f4c8a;
+    --accent-green-light: #dbe8ff;
+    
+    --btn-primary-bg: #0f4c8a;
+    --btn-primary-hover: #0b3b72;
+    --btn-primary-active: #092f5a;
+    
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #ffffff 100%);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    padding: 24px 16px;
+    line-height: 1.6;
+}
+/* ================================
+   App Wrapper & Container
+   ================================ */
+.app-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.simplified-container {
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   Header Styles
+   ================================ */
+.app-header {
+    background: linear-gradient(135deg, #0f4c8a 0%, #0b3b72 100%);
+    color: white;
+    padding: 36px 28px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.app-header::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -15%;
+    width: 360px;
+    height: 360px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+}
+
+.app-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.logo-badge {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.logo-text {
+    text-align: left;
+}
+
+.brand-name {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+}
+
+.brand-tagline {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 6px 0 0 0;
+    opacity: 0.92;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.header-subtitle {
+    font-size: 14px;
+    margin-top: 16px;
+    opacity: 0.9;
+    font-weight: 400;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.logo-text {
+    text-align: left;
+}
+
+.header-subtitle i {
+    margin-right: 6px;
+}
+
+
+/* ================================
+   Card Styles
+   ================================ */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(15, 76, 138, 0.2);
+}
+
+.main-card {
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.result-card {
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+/* Card Header */
+.card-header {
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+.card-header-content h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.card-header-content h2 i {
+    color: var(--accent-color);
+}
+
+.card-header-content p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ================================
+   Form Section Styles
+   ================================ */
+.form-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-section);
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.form-section:nth-child(1) { animation-delay: 0.15s; }
+.form-section:nth-child(2) { animation-delay: 0.2s; }
+.form-section:nth-child(3) { animation-delay: 0.25s; }
+.form-section:nth-child(4) { animation-delay: 0.3s; }
+.form-section:nth-child(5) { animation-delay: 0.35s; }
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px 0;
+}
+
+.section-title i {
+    color: var(--accent-color);
+    font-size: 16px;
+}
+
+.algorithm-section {
+    background: linear-gradient(135deg, var(--accent-light) 0%, rgba(2, 132, 199, 0.05) 100%);
+    border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+/* ================================
+   Form Grid & Groups
+   ================================ */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: none;
+    letter-spacing: 0.2px;
+}
+
+.form-group label i {
+    font-size: 14px;
+    color: var(--accent-color);
+}
+
+.form-info {
+    padding: 16px 0 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input[type="number"]::placeholder,
+select::placeholder {
+    color: var(--text-muted);
+}
+
+input[type="number"]:hover,
+select:hover {
+    border-color: var(--border-focus);
+    background-color: #fafbfc;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--border-focus);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+select option {
+    color: var(--text-primary);
+    background: white;
+}
+
+.model-selector {
+    padding: 8px;
+}
+
+.model-group {
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(224, 242, 254, 0.3);
+}
+
+/* ================================
+   Form Layout
+   ================================ */
+.prediction-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ================================
+   Button Styles
+   ================================ */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--btn-primary-bg) 0%, var(--btn-primary-hover) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--btn-primary-hover) 0%, var(--btn-primary-active) 100%);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-lg {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* ================================
+   Result Card Styles
+   ================================ */
+.result-card {
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.result-header i {
+    font-size: 24px;
+    color: var(--accent-green);
+    animation: scaleIn 0.4s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.result-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+.result-content {
+    margin: 20px 0;
+}
+
+.result-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.result-price {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 12px;
+}
+
+.result-price .currency {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+.result-price .price {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: -1px;
+    animation: slideInDown 0.6s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin: 0;
+}
+
+.result-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+/* ================================
+   Badge Styles
+   ================================ */
+.badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.badge-primary {
+    background-color: rgba(2, 132, 199, 0.15);
+    color: var(--accent-color);
+    border: 1px solid rgba(2, 132, 199, 0.3);
+}
+
+.badge-secondary {
+    background-color: rgba(148, 163, 184, 0.15);
+    color: var(--text-secondary);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+/* Old styles cleanup */
+.usd-label {
+    display: none;
+}
+
+/* ================================
+   Toast Notification
+   ================================ */
+.toast {
+    position: fixed;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ef4444;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 400px;
+    z-index: 1000;
+    transition: bottom 0.3s ease;
+}
+
+.toast.show {
+    bottom: 20px;
+}
+
+.toast-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.toast-body {
+    flex: 1;
+}
+
+.toast-body h5 {
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.toast-body p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s ease;
+}
+
+.toast-close:hover {
+    opacity: 0.8;
+}
+
+/* ================================
+   Loading State
+   ================================ */
+.fa-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ================================
+   Responsive Design
+   ================================ */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 32px 20px;
+    }
+
+    .brand-name {
+        font-size: 24px;
+    }
+
+    .logo-section {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo-text {
+        text-align: center;
+    }
+
+    .simplified-container {
+        gap: 16px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .result-price .price {
+        font-size: 36px;
+    }
+
+    .result-meta {
+        flex-direction: column;
+    }
+
+    .btn-lg {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .app-header {
+        padding: 24px 16px;
+        border-radius: 12px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card-header {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .card-header-content h2 {
+        font-size: 16px;
+    }
+
+    .form-section {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .form-grid {
+        gap: 10px;
+    }
+
+    .result-price .price {
+        font-size: 32px;
+    }
+
+    .result-card {
+        padding: 24px 16px;
+    }
+
+    .btn {
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+}
+
+/* ================================
+   Utility Classes
+   ================================ */
+.text-center {
+    text-align: center;
+}
+
+.mt-small {
+    margin-top: 8px;
+}
+
+.mt-medium {
+    margin-top: 16px;
+}
+
+.mb-small {
+    margin-bottom: 8px;
+}
+
+.mb-medium {
+    margin-bottom: 16px;
+}
